@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.graphiti.kb-daily-digest</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-is</string>
+        <string>/bin/bash</string>
+        <string>%HOME%/.claude/graphiti/bin/digest-wrapper.sh</string>
+        <string>daily</string>
+    </array>
+
+    <!-- Weekdays (Mon-Fri) at 09:03 local. Runs a headless `claude -p`
+         session against the kb-daily-digest SKILL.md prompt. Writes the
+         digest into the Obsidian vault and a run-log into
+         ~/.claude/graphiti/state/scheduled-tasks/kb-daily-digest/. -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>3</integer></dict>
+        <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>3</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>3</integer></dict>
+        <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>3</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>3</integer></dict>
+    </array>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>%HOME%/.claude/graphiti/state/kb-daily-digest.stdout</string>
+    <key>StandardErrorPath</key>
+    <string>%HOME%/.claude/graphiti/state/kb-daily-digest.stderr</string>
+
+    <!-- PATH for claude, docker, uv, jq. -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>%HOME%/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>

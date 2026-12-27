@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.graphiti.kb-metrics-snapshot</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>%HOME%/.claude/graphiti/bin/kb-metrics-snapshot.sh</string>
+    </array>
+
+    <!-- Sunday 23:42 local. Captures the week's activity right before
+         the week ends, after most weekend usage is done. Off-the-half-
+         hour minute to avoid collisions with other launchd jobs and
+         API rate spikes. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>0</integer>
+        <key>Hour</key>
+        <integer>23</integer>
+        <key>Minute</key>
+        <integer>42</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>%HOME%/.claude/graphiti/state/kb-metrics-snapshot.stdout</string>
+    <key>StandardErrorPath</key>
+    <string>%HOME%/.claude/graphiti/state/kb-metrics-snapshot.stderr</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>%HOME%/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.graphiti.pr-watcher</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>%HOME%/.claude/graphiti/bin/pr-watcher-wrapper.sh</string>
+    </array>
+
+    <!-- Weekdays (Mon-Fri) at 10:07 local. Catches overnight PR review
+         activity during morning routine. Business-hours weekday cadence
+         so the laptop is likely on. For ad-hoc refresh, run
+         'make pr-watcher-run'. Off-minute (07) to avoid top of hour. -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>7</integer></dict>
+        <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>7</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>7</integer></dict>
+        <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>7</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>7</integer></dict>
+    </array>
+
+    <!-- Also run once at load time (e.g., after login) -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>%HOME%/.claude/graphiti/state/pr_watcher.stdout</string>
+    <key>StandardErrorPath</key>
+    <string>%HOME%/.claude/graphiti/state/pr_watcher.stderr</string>
+
+    <!-- Keep PATH sane for gh / docker / uv -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>%HOME%/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>

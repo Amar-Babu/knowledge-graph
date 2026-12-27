@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.graphiti.consolidator</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>%HOME%/.claude/graphiti/bin/consolidator-wrapper.sh</string>
+    </array>
+
+    <!-- Weekly: Friday 13:07 local (1:07 PM). End-of-week cleanup
+         pass — moved from 16:07 to before 2 PM so the user is still
+         around to notice failures (typical workday ends ~2 PM here).
+         Staggered minute (07) to avoid top-of-hour pile-up. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>5</integer>
+        <key>Hour</key>
+        <integer>13</integer>
+        <key>Minute</key>
+        <integer>7</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>%HOME%/.claude/graphiti/state/consolidator.stdout</string>
+    <key>StandardErrorPath</key>
+    <string>%HOME%/.claude/graphiti/state/consolidator.stderr</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>%HOME%/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>

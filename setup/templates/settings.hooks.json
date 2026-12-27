@@ -1,0 +1,77 @@
+{
+  "_comment": "Merge these hook entries into the existing `hooks` object in ~/.claude/settings.json. Leave the rest of your settings alone.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/graphiti/bin/hook-session-start.sh",
+            "timeout": 5,
+            "async": false
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/graphiti/bin/hook-session-end.sh",
+            "timeout": 3,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/graphiti/bin/hook-user-prompt-kb-cue.sh",
+            "timeout": 10,
+            "async": false
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/graphiti/bin/hook-stop-kb-nudge.sh",
+            "timeout": 3,
+            "async": false
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/graphiti/bin/hook-post-bash.sh",
+            "timeout": 2,
+            "async": false
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/graphiti/bin/hook-post-edit-kb-prime.sh",
+            "timeout": 2,
+            "async": false
+          }
+        ]
+      }
+    ]
+  }
+}

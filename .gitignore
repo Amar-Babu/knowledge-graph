@@ -1,0 +1,17 @@
+# Graph dumps and exports contain session data; never commit them.
+backups/
+exports/
+shared/
+*.cypher
+*.tar.gz
+
+.env
+ui-config.yaml
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.claude/
+.claude-tasks/
+.DS_Store

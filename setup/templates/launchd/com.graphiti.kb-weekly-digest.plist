@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.graphiti.kb-weekly-digest</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-is</string>
+        <string>/bin/bash</string>
+        <string>%HOME%/.claude/graphiti/bin/digest-wrapper.sh</string>
+        <string>weekly</string>
+    </array>
+
+    <!-- Monday 09:07 local. 7-day cross-project digest via headless
+         `claude -p` against kb-weekly-digest SKILL.md. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>1</integer>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>7</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>%HOME%/.claude/graphiti/state/kb-weekly-digest.stdout</string>
+    <key>StandardErrorPath</key>
+    <string>%HOME%/.claude/graphiti/state/kb-weekly-digest.stderr</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>%HOME%/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>

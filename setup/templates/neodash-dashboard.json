@@ -1,0 +1,115 @@
+{
+  "title": "Claude Cumulative-Intelligence KB",
+  "version": "2.3",
+  "settings": {
+    "pagenumber": 0,
+    "editable": true,
+    "fullscreenEnabled": true,
+    "parameters": {}
+  },
+  "pages": [
+    {
+      "title": "Overview",
+      "reports": [
+        {
+          "id": "nodes-by-label",
+          "title": "Nodes by label",
+          "query": "MATCH (n) RETURN labels(n)[0] AS kind, count(*) AS count ORDER BY count DESC",
+          "type": "bar",
+          "selection": {"index": "kind", "value": "count"},
+          "x": 0, "y": 0, "width": 6, "height": 3
+        },
+        {
+          "id": "rel-by-type",
+          "title": "Relationships by type",
+          "query": "MATCH ()-[r]->() RETURN type(r) AS rel, count(*) AS count ORDER BY count DESC",
+          "type": "bar",
+          "selection": {"index": "rel", "value": "count"},
+          "x": 6, "y": 0, "width": 6, "height": 3
+        },
+        {
+          "id": "invalidated-ratio",
+          "title": "Staleness ratio",
+          "query": "MATCH ()-[r:RELATES_TO]->() WITH count(r) AS total, sum(CASE WHEN r.invalid_at IS NOT NULL THEN 1 ELSE 0 END) AS invalidated RETURN total, invalidated, round(100.0 * invalidated / total, 1) AS pct_stale",
+          "type": "table",
+          "x": 0, "y": 3, "width": 6, "height": 2
+        },
+        {
+          "id": "recent-sessions",
+          "title": "Recent sessions (last 7 days)",
+          "query": "MATCH (n:Entity) WHERE n.name STARTS WITH 'session-' AND n.created_at > datetime() - duration({days:7}) RETURN n.name AS session, n.summary AS summary, n.created_at AS created_at ORDER BY n.created_at DESC LIMIT 25",
+          "type": "table",
+          "x": 6, "y": 3, "width": 6, "height": 3
+        }
+      ]
+    },
+    {
+      "title": "Popularity",
+      "reports": [
+        {
+          "id": "hot-entities",
+          "title": "Hot entities (most retrieved)",
+          "query": "MATCH (n:Entity) WHERE n.usage_count > 0 RETURN n.name AS entity, n.usage_count AS uses, n.last_used_at AS last_used ORDER BY uses DESC LIMIT 20",
+          "type": "table",
+          "x": 0, "y": 0, "width": 6, "height": 5
+        },
+        {
+          "id": "cold-entities",
+          "title": "Cold entities (never retrieved + >30d)",
+          "query": "MATCH (n:Entity) WHERE (n.usage_count IS NULL OR n.usage_count = 0) AND n.created_at < datetime() - duration({days:30}) RETURN n.name AS entity, n.created_at AS created ORDER BY n.created_at ASC LIMIT 30",
+          "type": "table",
+          "x": 6, "y": 0, "width": 6, "height": 5
+        },
+        {
+          "id": "top-topics",
+          "title": "Top topics (cross-project bridges)",
+          "query": "MATCH (t:Entity)-[r:RELATES_TO]-(s:Entity) WHERE s.name STARTS WITH 'session-' AND toLower(t.name) IN ['testing','database','auth','kubernetes','security','observability','ci-cd','performance','refactoring','error-handling'] RETURN t.name AS topic, count(DISTINCT s) AS sessions ORDER BY sessions DESC LIMIT 15",
+          "type": "bar",
+          "selection": {"index": "topic", "value": "sessions"},
+          "x": 0, "y": 5, "width": 6, "height": 4
+        },
+        {
+          "id": "project-leaderboard",
+          "title": "Sessions per project",
+          "query": "MATCH (s:Entity) WHERE s.name STARTS WITH 'session-' UNWIND CASE WHEN s.summary IS NOT NULL THEN [s.summary] ELSE [] END AS sm WITH sm RETURN sm LIMIT 0",
+          "type": "bar",
+          "x": 6, "y": 5, "width": 6, "height": 4,
+          "settings": {"notes": "Populates when harvester tags sessions with project — edit to match your naming."}
+        }
+      ]
+    },
+    {
+      "title": "Graph view",
+      "reports": [
+        {
+          "id": "top-degree",
+          "title": "Most-connected subgraph",
+          "query": "MATCH (n:Entity) WITH n, count { (n)--() } AS degree ORDER BY degree DESC LIMIT 15 MATCH (n)-[r]-(m) RETURN n, r, m",
+          "type": "graph",
+          "x": 0, "y": 0, "width": 12, "height": 9
+        }
+      ]
+    },
+    {
+      "title": "Freshness",
+      "reports": [
+        {
+          "id": "recently-invalidated",
+          "title": "Recently invalidated facts (last 7d)",
+          "query": "MATCH ()-[r:RELATES_TO]->() WHERE r.invalid_at IS NOT NULL AND r.invalid_at > datetime() - duration({days:7}) RETURN r.fact AS fact, r.invalid_at AS invalidated, r.invalid_reason AS reason ORDER BY r.invalid_at DESC LIMIT 25",
+          "type": "table",
+          "x": 0, "y": 0, "width": 12, "height": 5
+        },
+        {
+          "id": "old-unused",
+          "title": "Old + unused facts (archive candidates)",
+          "query": "MATCH ()-[r:RELATES_TO]->() WHERE r.invalid_at IS NULL AND r.created_at < datetime() - duration({days:60}) AND (r.usage_count IS NULL OR r.usage_count = 0) RETURN r.fact AS fact, r.created_at AS created ORDER BY r.created_at ASC LIMIT 25",
+          "type": "table",
+          "x": 0, "y": 5, "width": 12, "height": 5
+        }
+      ]
+    }
+  ],
+  "parameters": {},
+  "extensions": {}
+}

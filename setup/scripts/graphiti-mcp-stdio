@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Wrapper that Claude Code spawns as a child process for the graphiti-kb MCP server.
+# Keep stdout clean — MCP protocol speaks on stdout. All diagnostics go to stderr.
+
+set -e
+
+# Single source of truth for all KB config.
+# shellcheck source=/dev/null
+source "$HOME/.claude/graphiti/env.sh"
+
+# Ensure Neo4j is up (best effort - warn but don't block)
+if ! docker ps --filter name=neo4j-graphiti --format '{{.Status}}' 2>/dev/null | grep -q '^Up'; then
+  docker start neo4j-graphiti >/dev/null 2>&1 || true
+fi
+
+cd "$HOME/.claude/graphiti/graphiti/mcp_server"
+exec uv run python main.py --config config/config-local.yaml --transport stdio

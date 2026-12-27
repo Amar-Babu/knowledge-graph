@@ -1,0 +1,60 @@
+# Graphiti MCP Server - Local Claude Code config
+# Neo4j backend, Claude subscription LLM, local embeddings
+
+server:
+  transport: "http"
+  host: "127.0.0.1"
+  port: 8765
+
+# claude_subscription_patch.py replaces the upstream LLM and embedder factories,
+# so only the model names below are read.
+llm:
+  model: ${MODEL_NAME:haiku}
+  max_tokens: 4096
+
+embedder:
+  model: ${EMBEDDING_MODEL:mixedbread-ai/mxbai-embed-large-v1}
+  dimensions: 1024
+
+database:
+  provider: "neo4j"
+  providers:
+    neo4j:
+      uri: ${NEO4J_URI:bolt://localhost:7687}
+      username: ${NEO4J_USER:neo4j}
+      password: ${NEO4J_PASSWORD}
+      database: ${NEO4J_DATABASE:neo4j}
+
+graphiti:
+  group_id: ${GRAPHITI_GROUP_ID:claude_sessions_main}
+  user_id: ${USER_ID:default_user}
+  # NOTE on file_ref parity: harvest_session.py / vault_harvester.py /
+  # vault_reindex.py use the direct graphiti-core client and add a `file_ref`
+  # field to each entity type (see harvest_session.py's _make_entity_type).
+  # This YAML's EntityTypeConfig schema only carries name+description — the
+  # MCP server falls back to a doc-only (field-less) model for any name not
+  # registered in the upstream graphiti fork's models/entity_types.py. That
+  # fork is a separately-managed checkout and is intentionally NOT hand-edited here.
+  # Net effect: facts added live via the MCP `add_memory` tool during a
+  # session will have file_ref=null; only vault_reindex's ingestion (which
+  # indexes vault files, not live chat) populates file_ref. Acceptable since
+  # file_ref only needs to resolve for vault-derived facts.
+  entity_types:
+    - name: "Preference"
+      description: "User preferences, conventions, coding style choices"
+    - name: "Requirement"
+      description: "Specific needs, features, functionality to fulfill"
+    - name: "Procedure"
+      description: "Standard operating procedures, sequential instructions, build/deploy steps"
+    - name: "Project"
+      description: "A software project or repository"
+    - name: "Technology"
+      description: "Language, framework, library, tool, service"
+    - name: "Problem"
+      description: "A bug, error, failure mode, or issue encountered"
+    - name: "Solution"
+      description: "A fix, workaround, or approach that solved a Problem"
+    - name: "Decision"
+      description: "An architecture or implementation decision with rationale"
+    - name: "Lesson"
+      description: "A general learning or insight derived from a session"

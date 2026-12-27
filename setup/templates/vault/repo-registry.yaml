@@ -1,0 +1,32 @@
+# Curated repo → product registry for the vault seeder/classifier.
+#
+# This is the PRIMARY signal vault_seed_from_graph.py uses to decide whether
+# an entity is a real repository (registry hit) vs. everything else falling
+# through to the usual wiki/tool/decision/person heuristics. It replaced a
+# keyword regex (matching "repo"/"repository" anywhere in a summary) that
+# was misclassifying PRs, config files, and scripts as repos.
+#
+# This file is meant to grow by hand over time — add a repo here the moment
+# you notice it landing in the wrong vault folder. It is installed
+# copy-if-missing (see setup/Makefile _install-scripts), so re-running
+# `make install` never clobbers your edits.
+#
+# A repo can have `product: null` — that's still a valid registry entry
+# (marks it as "yes, a real repo" while declining to link it to a product,
+# e.g. internal tooling or vendored forks).
+
+products:
+  shop:
+    name: Shop
+    full_name: Example Storefront Platform
+
+repos:
+  payments-api:
+    product: shop
+  storefront-web:
+    product: shop
+
+  # Real repos deliberately not linked to a product
+  knowledge-graph:
+    product: null
+    internal_tooling: true
